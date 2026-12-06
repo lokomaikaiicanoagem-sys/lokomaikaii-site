@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Área do aluno | Ohana Lokomaikaii</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%230b5e73'/%3E%3Cpath d='M5 19c5 4 17 4 22 0-5 1.500-17 1.500-22 0z' fill='%23f6c56b'/%3E%3C/svg%3E">
+<style>
+:root{--mar:#0b5e73;--fundo:#082f3a;--areia:#fbf7ef;--sol:#f2a33a;--texto:#17323a;--suave:#51707a;--linha:#e3ddd0;--branco:#fff;--ok:#1f7a4d;--alerta:#a4501a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--texto);background:var(--areia);line-height:1.5;font-size:17px}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:700;line-height:1.15;margin:0}
+h2{font-size:1.3rem;color:var(--fundo);margin-bottom:12px}
+p{margin:0 0 8px}
+a{color:var(--mar)}
+[hidden]{display:none!important}
+.topo{background:var(--fundo);color:var(--branco);padding:28px 20px 30px}
+.topo .marca{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;opacity:.85;margin-bottom:10px}
+.topo h1{font-size:clamp(1.8rem,7vw,2.4rem);margin-bottom:6px}
+.topo p{opacity:.9;margin:0}
+main{max-width:640px;margin:0 auto;padding:18px 16px 40px}
+.cartao{background:var(--branco);border:1px solid var(--linha);border-radius:16px;padding:20px;margin-bottom:16px}
+.aula{border-top:1px solid var(--linha);padding:14px 0}
+.aula:first-of-type{border-top:0;padding-top:0}
+.aula .quando{font-weight:700}
+.aula .sit{color:var(--suave);font-size:.95rem;margin:2px 0 10px}
+.aula .sit.ok{color:var(--ok)}
+.aula .sit.alerta{color:var(--alerta)}
+.botoes{display:flex;flex-wrap:wrap;gap:8px}
+.bt{font:inherit;font-weight:700;font-size:.95rem;padding:11px 18px;border-radius:999px;border:2px solid var(--mar);background:transparent;color:var(--mar);cursor:pointer;text-decoration:none;display:inline-block}
+.bt.cheio{background:var(--sol);border-color:var(--sol);color:var(--fundo)}
+.bt.certeza{background:var(--alerta);border-color:var(--alerta);color:var(--branco)}
+.bt[disabled]{opacity:.5;cursor:wait}
+.retorno{font-size:.95rem;margin-top:8px}
+.retorno.ok{color:var(--ok)}
+.retorno.erro{color:var(--alerta)}
+.numeros{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.numero{flex:1;min-width:120px;background:var(--areia);border-radius:12px;padding:12px}
+.numero strong{display:block;font-family:Georgia,serif;font-size:1.6rem;color:var(--fundo)}
+.numero span{font-size:.85rem;color:var(--suave)}
+details{margin-top:6px}
+summary{cursor:pointer;color:var(--mar);font-weight:700;padding:6px 0}
+.hist{list-style:none;margin:8px 0 0;padding:0;font-size:.95rem}
+.hist li{display:flex;justify-content:space-between;border-bottom:1px solid var(--linha);padding:7px 0}
+.selo{display:inline-block;font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--areia);color:var(--suave)}
+.selo.ok{background:#e3f3ea;color:var(--ok)}
+.selo.alerta{background:#fbeadc;color:var(--alerta)}
+.regras{margin:0;padding-left:20px}
+.regras li{margin-bottom:8px}
+.termo-txt{white-space:pre-line;font-size:.9rem;color:var(--suave);max-height:320px;overflow:auto;background:var(--areia);border-radius:12px;padding:12px;margin-top:8px}
+.nota{font-size:.88rem;color:var(--suave)}
+.centro{text-align:center}
+.aviso{padding:40px 20px}
+.aviso h2{margin-bottom:10px}
+.aviso .bt{margin-top:14px}
+</style>
+</head>
+<body>
+<header class="topo">
+ <div class="marca">Ohana Lokomaikaii · Área do aluno</div>
+ <h1 id="ola">Área do aluno</h1>
+ <p id="plano">Carregando suas informações…</p>
+</header>
+<main>
+ <div id="aviso" class="cartao aviso centro" hidden>
+  <h2 id="aviso-tit"></h2>
+  <p id="aviso-txt"></p>
+  <a class="bt cheio" id="aviso-wa" href="#">Falar com a Kai</a>
+ </div>
+
+ <div id="conteudo" hidden>
+  <section class="cartao">
+   <h2>Próximas aulas</h2>
+   <p class="nota" id="fixas"></p>
+   <div id="aulas"></div>
+   <div id="avulsas" hidden><p class="nota" style="margin-top:12px"><strong>Aulas avulsas reservadas:</strong> <span id="avulsas-txt"></span></p></div>
+   <p class="nota" style="margin-top:12px">Quer remar em outro dia? <a id="outro-dia" href="#">Fale com a Kai</a>.</p>
+  </section>
+
+  <section class="cartao">
+   <h2>Suas presenças</h2>
+   <p class="nota">Nos últimos 60 dias</p>
+   <div class="numeros">
+    <div class="numero"><strong id="n-marc">0</strong><span>aulas marcadas</span></div>
+    <div class="numero"><strong id="n-avisou">0</strong><span>faltas avisadas</span></div>
+    <div class="numero"><strong id="n-cancel">0</strong><span>aulas canceladas pelo clube</span></div>
+   </div>
+   <details><summary>Ver dia a dia</summary><ul class="hist" id="hist"></ul></details>
+  </section>
+
+  <section class="cartao">
+   <h2>Mensalidade</h2>
+   <p id="mens-txt"></p>
+   <p class="nota" id="mens-det"></p>
+   <ul class="hist" id="pagos"></ul>
+   <p class="nota" id="mens-kai" hidden style="margin-top:10px"><a id="mens-wa" href="#">Mandar o comprovante pra Kai</a></p>
+  </section>
+
+  <section class="cartao">
+   <h2>Termo de responsabilidade</h2>
+   <p><span class="selo" id="termo-selo"></span></p>
+   <p class="nota" id="termo-det"></p>
+   <details><summary>Ler o termo</summary><div class="termo-txt" id="termo-txt"></div></details>
+  </section>
+
+  <section class="cartao">
+   <h2>Combinados da turma</h2>
+   <ul class="regras" id="regras"></ul>
+  </section>
+
+  <p class="nota centro" id="vence"></p>
+  <p class="centro"><a class="bt" id="kai" href="#">Falar com a Kai no WhatsApp</a></p>
+ </div>
+</main>
+<script>
+(function(){
+var API='https://gqvwqwimfkuthdsacdpp.supabase.co/functions/v1/site-aluno';
+var WA='5522997841818';
+var $=function(id){return document.getElementById(id)};
+var t='';
+var h=(location.hash||'').replace('#','');
+if(/^[a-f0-9]{48}$/.test(h)){t=h;try{sessionStorage.setItem('lk_aluno',h)}catch(e){}
+  try{history.replaceState(null,'',location.pathname)}catch(e){}}
+else{try{t=sessionStorage.getItem('lk_aluno')||''}catch(e){}}
+
+function wa(txt){return 'https://wa.me/'+WA+(txt?'?text='+encodeURIComponent(txt):'')}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function chama(corpo){return fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(corpo)}).then(function(r){return r.json()})}
+
+function aviso(tit,txt,msg){
+  $('conteudo').hidden=true;$('aviso').hidden=false;
+  $('ola').textContent='Área do aluno';$('plano').textContent='Ohana Lokomaikaii';
+  $('aviso-tit').textContent=tit;$('aviso-txt').textContent=txt;$('aviso-wa').href=wa(msg);
+}
+function falha(d){
+  var m=d&&d.motivo;
+  if(m==='link_vencido')aviso('Seu link venceu','Por segurança, o link da área do aluno vale por alguns dias. É só pedir um novo pra Kai.','Oi Kai! Pode me mandar um link novo da área do aluno?');
+  else if(m==='area_fechada')aviso('Área do aluno em breve','Essa página ainda não está aberta. Enquanto isso, a Kai te ajuda com tudo pelo WhatsApp.','');
+  else if(m==='sem_plano')aviso('Seu plano não está ativo','Esta área é pra quem tem plano na turma. Se quiser voltar a remar, a Kai te ajuda.','Oi Kai! Queria voltar a remar.');
+  else if(m==='erro')aviso('Não consegui carregar agora','Tente de novo em instantes. Se continuar, fale com a Kai.','');
+  else aviso('Entre pelo seu link','A área do aluno abre pelo link que a Kai manda no seu WhatsApp. Peça o seu pra ela.','Oi Kai! Pode me mandar o link da área do aluno?');
+}
+
+var NOMES={veio:'Remou',avisou:'Avisou que não vinha',liberada:'Não confirmou a tempo',cancelada_clube:'Cancelada pelo clube',sem_registro:'Aula marcada'};
+
+function aula(a){
+  var box=el('div','aula');
+  box.appendChild(el('div','quando',a.dia+' às '+a.hora));
+  var cls=a.situacao==='confirmada'?'sit ok':(a.situacao==='cancelada_clube'||a.situacao==='falta_avisada'?'sit alerta':'sit');
+  box.appendChild(el('div',cls,a.texto));
+  var bts=el('div','botoes');var ret=el('p','retorno');ret.hidden=true;
+  function botao(txt,acao,classe,pedeCerteza){
+    var b=el('button','bt '+(classe||''),txt);b.type='button';
+    b.onclick=function(){
+      if(pedeCerteza&&!b.dataset.certo){b.dataset.certo='1';b.textContent='Toque de novo pra confirmar';b.className='bt certeza';
+        setTimeout(function(){if(b.dataset.certo){delete b.dataset.certo;b.textContent=txt;b.className='bt '+(classe||'')}},5000);return}
+      delete b.dataset.certo;b.textContent='Enviando…';
+      Array.prototype.forEach.call(bts.children,function(x){x.disabled=true});
+      chama({acao:acao,t:t,presenca:a.id}).then(function(r){
+        ret.hidden=false;ret.className='retorno '+(r.ok?'ok':'erro');ret.textContent=r.mensagem||'Não consegui mudar agora. Fale com a Kai no WhatsApp.';
+        if(r.ok)setTimeout(carregar,1800);else{b.textContent=txt;b.className='bt '+(classe||'');Array.prototype.forEach.call(bts.children,function(x){x.disabled=false})}
+      }).catch(function(){ret.hidden=false;ret.className='retorno erro';ret.textContent='Sem conexão agora. Tente de novo.';
+        b.textContent=txt;b.className='bt '+(classe||'');Array.prototype.forEach.call(bts.children,function(x){x.disabled=false})});
+    };
+    bts.appendChild(b);
+  }
+  if(a.pode_avisar_falta)botao('Não vou poder ir','falta','',true);
+  if(a.pode_confirmar)botao('Vou sim','confirmar','cheio',false);
+  if(a.pode_reposicao)botao('Pedir reposição','reposicao','cheio',false);
+  if(bts.children.length)box.appendChild(bts);
+  box.appendChild(ret);
+  return box;
+}
+
+function mostra(d){
+  $('aviso').hidden=true;$('conteudo').hidden=false;
+  $('ola').textContent='Oi, '+d.nome+'!';
+  $('plano').textContent=d.plano+(d.pausado?' · em pausa':'');
+  if(d.whatsapp)WA=d.whatsapp;
+  $('fixas').textContent=d.turmas_fixas.length?'Sua turma: '+d.turmas_fixas.join(', ')+'.':'';
+  var lista=$('aulas');lista.textContent='';
+  if(!d.proximas.length)lista.appendChild(el('p','nota','Nenhuma aula nos próximos 14 dias.'));
+  d.proximas.forEach(function(a){lista.appendChild(aula(a))});
+  if(d.avulsas.length){$('avulsas').hidden=false;$('avulsas-txt').textContent=d.avulsas.map(function(x){return x.dia+(x.hora?' às '+x.hora:'')}).join('; ')}
+  $('outro-dia').href=wa('Oi Kai! Queria remar em outro dia.');
+  var c=d.contagem||{};$('n-marc').textContent=c.marcadas||0;$('n-avisou').textContent=c.avisou||0;$('n-cancel').textContent=c.cancelada_clube||0;
+  var hi=$('hist');hi.textContent='';
+  if(!d.historico.length)hi.appendChild(el('li','',"Ainda não tem aula nesse período."));
+  d.historico.forEach(function(x){var li=el('li');li.appendChild(el('span','',x.dia+' às '+x.hora));li.appendChild(el('span','',NOMES[x.resultado]||''));hi.appendChild(li)});
+  var m=d.mensalidade;$('mens-txt').textContent=m.texto;
+  var det=[];if(m.valor)det.push('Valor: R$ '+Number(m.valor).toLocaleString('pt-BR',{minimumFractionDigits:0}));if(m.dia_vencimento&&m.situacao!=='convenio')det.push('vence todo dia '+m.dia_vencimento);
+  $('mens-det').textContent=det.join(' · ');
+  var pg=$('pagos');pg.textContent='';
+  (m.ultimos_pagos||[]).forEach(function(p){var li=el('li');li.appendChild(el('span','','Mês '+p.mes));li.appendChild(el('span','','pago em '+p.pago_em));pg.appendChild(li)});
+  var kai=m.situacao==='atrasado'||m.deve_mes_anterior;$('mens-kai').hidden=!kai;$('mens-wa').href=wa('Oi Kai! Segue o comprovante da mensalidade.');
+  var tm=d.termo;
+  if(tm.aceito&&tm.em_dia){$('termo-selo').textContent='Aceito';$('termo-selo').className='selo ok';$('termo-det').textContent='Você aceitou em '+tm.aceito_em+'. Uso de imagem: '+(tm.imagem?'autorizado':'não autorizado')+'. Pra mudar, é só falar com a Kai.'}
+  else if(tm.aceito){$('termo-selo').textContent='Tem versão nova';$('termo-selo').className='selo alerta';$('termo-det').textContent='Você aceitou em '+tm.aceito_em+'. O termo foi atualizado depois: peça a versão nova pra Kai e aceite por lá.'}
+  else{$('termo-selo').textContent='Falta aceitar';$('termo-selo').className='selo alerta';$('termo-det').textContent='Ainda não temos o seu aceite. Peça o termo pra Kai e aceite pelo WhatsApp.'}
+  $('termo-txt').textContent=tm.texto||'';
+  var rg=$('regras');rg.textContent='';(d.regras||[]).forEach(function(r){rg.appendChild(el('li','',r))});
+  $('vence').textContent=d.link_vence?'Este link vale até '+d.link_vence+'. Depois é só pedir outro pra Kai.':'';
+  $('kai').href=wa('');
+}
+
+function carregar(){
+  if(!t){falha({motivo:'link_invalido'});return}
+  chama({acao:'dados',t:t}).then(function(d){if(d&&d.ok)mostra(d);else falha(d)}).catch(function(){falha({motivo:'erro'})});
+}
+carregar();
+})();
+</script>
+</body>
+</html>
